@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>14 August Greeting</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #00b33c 0%, #e6ffe6 50%, #00b33c 100%);
+    padding: 20px;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 2rem;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 25px rgba(0, 150, 50, 0.25);
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+h1 {
+    font-size: 2.4rem;
+    color: #006622;
+    margin-bottom: 1rem;
+}
+
+input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid #00b33c;
+    font-size: 1rem;
+    width: 80%;
+    max-width: 300px;
+    outline: none;
+    margin-bottom: 1rem;
+}
+input:focus {
+    border-color: #009933;
+    box-shadow: 0 0 8px rgba(0,150,0,0.3);
+}
+
+button {
+    padding: 12px 20px;
+    background: #00b33c;
+    color: white;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover {
+    background: #009933;
+    transform: scale(1.05);
+}
+
+.message {
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin-top: 1.8rem;
+    color: #004d1a;
+    line-height: 1.8;
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+    .message {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.7rem;
+    }
+    input {
+        width: 100%;
+    }
+    .message {
+        font-size: 1.3rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Happy Independence Day</h1>
+    <input type="text" id="nameInput" placeholder="Enter your name">
+    <br>
+    <button id="submitBtn">Celebrate</button>
+    <p class="message" id="greetingMsg"></p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+document.getElementById("submitBtn").addEventListener("click", function() {
+    const name = document.getElementById("nameInput").value.trim();
+    if(name === "") return;
+
+    const msg = `Happy Independence Day, ${name}! <br>
+    May the spirit of freedom, unity, and hope always shine bright in your heart.
+    On this special day, let's remember our nation's sacrifices and work towards a brighter future together.<br><br>
+    — From Murtaza`;
+
+    const msgEl = document.getElementById("greetingMsg");
+    msgEl.innerHTML = msg;
+
+    // Animate text
+    gsap.fromTo(msgEl, 
+        {opacity: 0, scale: 0.8, y: 30}, 
+        {opacity: 1, scale: 1, y: 0, duration: 1, ease: "back.out(1.7)"}
+    );
+
+    // Smooth Downward Celebration
+    let duration = 3 * 1000; // 3 seconds
+    let end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 8,
+            startVelocity: 20, // slower start for smooth fall
+            spread: 150, // narrow spread
+            gravity: 0.7, // smooth downward
+            ticks: 250,
+            origin: { x: Math.random(), y: -0.1 }, // start slightly above view
+            colors: ['#00b33c', '#ffffff'] // green & white
+        });
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    })();
+});
+</script>
+
+</body>
+</html>
